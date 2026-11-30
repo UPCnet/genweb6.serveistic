@@ -79,7 +79,9 @@ class ServeisTICFacetesControlPanelSettingsForm(controlpanel.RegistryEditForm):
         replace_facetes_table = []
         facetes_table = data.get('facetes_table', [])
         for facet in facetes_table:
-            facet['faceta'] = facet['faceta'][0]
+            # Según la versión del widget, la Choice llega como lista o como valor
+            if isinstance(facet.get('faceta'), (list, tuple)):
+                facet['faceta'] = facet['faceta'][0] if facet['faceta'] else None
             replace_facetes_table.append(facet)
 
         data['facetes_table'] = replace_facetes_table
