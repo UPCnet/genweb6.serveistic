@@ -2,10 +2,23 @@ body.template-facetednavigation_view {
 
     /* BREADCRUMB + SOCIAL + TITULO */
 
-    #content > header > h1,
     #social_tags,
     #portal-breadcrumbs {
         display: none;
+    }
+
+    // El h1 no es visible por diseño, pero ha de ser-hi per als lectors de
+    // pantalla (amb display:none la pàgina es quedava sense h1).
+    #content > header > h1 {
+        position: absolute !important;
+        width: 1px !important;
+        height: 1px !important;
+        padding: 0 !important;
+        margin: -1px !important;
+        overflow: hidden !important;
+        clip: rect(0, 0, 0, 0) !important;
+        white-space: nowrap !important;
+        border: 0 !important;
     }
 
     /* BUSCADOR */
@@ -89,7 +102,8 @@ body.template-facetednavigation_view {
                         line-height: 1.5rem;
 
                         span {
-                            color: var(--bs-gray-500);
+                            // --bs-gray-500 donava 2,07:1 sobre blanc; #5c636a passa l'AA.
+                            color: #5c636a;
                         }
                     }
                 }
@@ -127,4 +141,15 @@ body.template-facetednavigation_view {
     .eea-preview-items {
         margin-bottom: 2rem;
     }
+}
+
+/* «Resultats:» del cercador: titular (h2) amb l'aspecte del text anterior
+   (<p><strong>). */
+.faceted-results-heading {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 700;
+    line-height: inherit;
+    color: inherit;
+    margin: 0 0 1rem;
 }

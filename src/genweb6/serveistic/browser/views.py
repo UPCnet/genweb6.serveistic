@@ -81,9 +81,11 @@ class ServeisTICPreviewBrain(PreviewBrain):
         try:
             servei = self.brain.getObject()
             if servei.image_item:
-                return image_scale.tag(self.brain, "image_item", scale="preview", css_class="card-img-top object-fit-cover")
+                return image_scale.tag(self.brain, "image_item", scale="preview", css_class="card-img-top object-fit-cover",
+                                       alt="", **{"aria-hidden": "true"})
             elif servei.image:
-                return image_scale.tag(self.brain, "image", scale="preview", css_class="card-img-top object-fit-cover")
+                return image_scale.tag(self.brain, "image", scale="preview", css_class="card-img-top object-fit-cover",
+                                       alt="", **{"aria-hidden": "true"})
             else:
                 return None
         except AttributeError:

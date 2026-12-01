@@ -4,14 +4,23 @@
       xmlns:i18n="http://xml.zope.org/namespaces/i18n"
       i18n:domain="genweb6.serveistic">
 
-<metal:block metal:define-macro="content" i18n:domain="plone"
+<metal:block metal:define-macro="content"
              tal:define="plone_view context/@@plone;
-                         normalizeString nocall:plone_view/normalizeString;">
+                         normalizeString nocall:plone_view/normalizeString;
+                         in_portlet in_portlet|nothing;
+                         level python:3 if in_portlet else 2;">
+
+    <tal:comment replace="nothing">
+      Nivells de titular: a la vista (h1 «Indicadors») l'indicador és h2 i les
+      categories h3; al portlet (h2 «Indicadors») un nivell més. Es fa amb
+      aria-level per no canviar l'aspecte.
+    </tal:comment>
 
     <div class="mb-4" tal:repeat="indicador indicadors">
 
-        <p class="title-indicador mb-1"
-            tal:content="indicador/description"></p>
+        <p class="title-indicador mb-1" role="heading"
+           tal:attributes="aria-level level"
+           tal:content="indicador/description"></p>
 
         <div class="accordion"
              tal:define="indicador_id python:normalizeString(indicador['identifier'].lower())">
@@ -23,16 +32,17 @@
                                  category_id_collpase string:${indicador_id}-${category_id}-collapse">
 
                     <h2 class="accordion-header"
-                        tal:attributes="id category_id">
+                        tal:attributes="id string:${indicador_id}-${category_id}-header;
+                                        aria-level python:level + 1">
 
                         <button class="accordion-button collapsed py-2 px-3" type="button"
                                 data-bs-toggle="collapse" aria-expanded="false"
                                 tal:attributes="data-bs-target string:#${category_id_collpase};
                                                 aria-controls category_id_collpase">
 
-                            <p class="d-flex mb-0">
+                            <span class="d-flex mb-0">
 
-                                <i class="bi bi-bar-chart-line-fill me-2 text-secondary"></i>
+                                <i class="bi bi-bar-chart-line-fill me-2 text-secondary" aria-hidden="true"></i>
 
                                 <span class="d-flex flex-column">
 
@@ -44,15 +54,15 @@
 
                                 </span>
 
-                            </p>
+                            </span>
 
                         </button>
 
                     </h2>
 
-                    <div class="accordion-collapse collapse"
+                    <div class="accordion-collapse collapse" role="region"
                          tal:attributes="id category_id_collpase;
-                                         aria-labelledby category_id">
+                                         aria-labelledby string:${indicador_id}-${category_id}-header">
 
                         <div class="accordion-body py-2 px-3 d-flex flex-column">
 
@@ -62,7 +72,7 @@
 
                                     <tal:prefix i18n:translate="updated_on">Updated on</tal:prefix>
 
-                                    <time tal:attributes="datetime category/date_modified"
+                                    <time tal:attributes="datetime category/date_modified_iso|nothing"
                                           tal:content="category/date_modified"></time>
 
                                 </span>

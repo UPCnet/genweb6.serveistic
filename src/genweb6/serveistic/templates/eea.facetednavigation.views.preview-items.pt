@@ -23,9 +23,9 @@
 
         <div metal:use-macro="context/batch_macros/macros/navigation" />
 
-        <p i18n:domain="genweb6.serveistic">
-          <strong><tal:block i18n:translate="">Resultats</tal:block>:</strong>
-        </p>
+        <h2 class="faceted-results-heading" i18n:domain="genweb6.serveistic">
+          <tal:block i18n:translate="">Resultats</tal:block>:
+        </h2>
 
         <div class="eea-preview-items row row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-6 g-3">
 

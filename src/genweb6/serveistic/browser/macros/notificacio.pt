@@ -8,7 +8,7 @@
     Necesitamos definir previamente notificacions
 </tal:comment>
 
-<metal:block metal:define-macro="content" i18n:domain="plone">
+<metal:block metal:define-macro="content">
 
     <ul class="list-group list-group-flush mb-2"
         tal:condition="notificacions">
@@ -25,6 +25,7 @@
                 </a>
 
                 <time class="smaller"
+                      tal:attributes="datetime notificacio/data_iso|nothing"
                       tal:content="notificacio/data">
                     Date
                 </time>

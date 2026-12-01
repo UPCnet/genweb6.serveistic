@@ -104,7 +104,10 @@
             }
           }
 
-          &:hover {
+          // :focus-within: amb teclat el submenú s'obre en arribar a l'enllaç
+          // pare i els subenllaços queden a l'abast del tabulador (WCAG 2.1.1).
+          &:hover,
+          &:focus-within {
             background-color: var(--bs-white);
             border: 1px solid #eee;
             border-bottom:0;
@@ -131,6 +134,11 @@
                 transform: rotate(180deg);
               }
             }
+          }
+
+          &:focus-within > ul {
+            opacity: 1;
+            visibility: visible;
           }
 
           ul.dropdown {

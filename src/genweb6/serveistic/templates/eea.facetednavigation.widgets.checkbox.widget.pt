@@ -23,9 +23,11 @@
                  mode view/mode|string:display;
                  visible python:mode == 'input' or vocabulary"
      tal:condition="visible"
+     role="group"
      tal:attributes="id string:${wid}_widget;
                      class css;
-                     data-operator python:operator"
+                     data-operator python:operator;
+                     aria-labelledby string:${wid}_legend"
      data-more="More" data-less="Less"
      i18n:attributes="data-more;
                       data-less">
@@ -33,7 +35,8 @@
 
   <div class="card-header">
 
-    <legend class="mb-0 fs-xxl" tal:define="title python:view.data.get('title', '')">
+    <legend class="mb-0 fs-xxl" tal:define="title python:view.data.get('title', '')"
+            tal:attributes="id string:${wid}_legend">
 
       <strong tal:content="python:view.translate(title)"
             i18n:translate="">HTML Widget</strong>

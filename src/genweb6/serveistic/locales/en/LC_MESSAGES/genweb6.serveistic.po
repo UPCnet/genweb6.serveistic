@@ -487,3 +487,18 @@ msgstr "(opens in a new window)"
 #: ../profiles/default/types/serveitic.xml
 msgid "serveitic"
 msgstr "ICT Service"
+
+msgid "updated_on"
+msgstr "Updated on"
+
+msgid "update_frequency"
+msgstr "Update frequency"
+
+msgid "updated_now"
+msgstr "Updated now"
+
+msgid "No hi ha cap indicador enregistrat relacionat amb aquest servei"
+msgstr "There are no indicators registered for this service"
+
+msgid "No hi ha notificacions"
+msgstr "There are no notifications"

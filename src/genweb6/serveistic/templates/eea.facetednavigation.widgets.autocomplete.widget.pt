@@ -24,10 +24,10 @@
 
 <fieldset class="widget-fieldset" tal:define="title python:view.data.get('title', '')">
 
-  <legend tal:content="python:view.translate(title)" class="d-none"
+  <legend tal:content="python:view.translate(title)" class="visually-hidden"
           i18n:translate="">Text Widget with autocomplete</legend>
 
-  <form id="cercadorServeistic" action="." method="get" tal:on-error="structure python:error_view(error=error, cid=wid)">
+  <form action="." method="get" tal:on-error="structure python:error_view(error=error, cid=wid)">
   <label class="text-field"
     tal:attributes="for wid"
     tal:content="python:view.translate(title)" />

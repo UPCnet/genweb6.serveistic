@@ -14,11 +14,10 @@
 
       <section>
 
-        <img alt="" title=""
+        <img alt="" aria-hidden="true"
             tal:define="heroImage custom_hero/image"
             tal:condition="heroImage"
             tal:attributes="src heroImage;
-                            alt custom_hero/title;
                             title custom_hero/title" />
 
       </section>

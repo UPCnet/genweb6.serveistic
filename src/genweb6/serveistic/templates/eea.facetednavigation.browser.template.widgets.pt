@@ -42,7 +42,7 @@
            i18n:domain="genweb6.serveistic">
 
           <tal:block i18n:translate="">Filtra els resultats</tal:block>
-          <i class="ps-1 bi bi-chevron-down"></i>
+          <i class="ps-1 bi bi-chevron-down" aria-hidden="true"></i>
 
         </a>
 

@@ -118,6 +118,8 @@ class IndicadorsDataReporter(object):
             description=category.description,
             date_modified=category.date_modified.strftime(
                             "%d/%m/%Y %H:%M") if category.date_modified else '',
+            date_modified_iso=category.date_modified.isoformat()
+                            if category.date_modified else None,
             is_online=category.type == 'online',
             frequency=self._translate_frequency(category.frequency),
             value=category.value)

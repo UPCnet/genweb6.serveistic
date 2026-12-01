@@ -2,10 +2,11 @@
      tal:define="indicadors view/indicadors"
      i18n:domain="genweb6.serveistic">
 
-    <h2 class="portlet-title" i18n:domain="genweb"
+    <h2 class="portlet-title"
         i18n:translate="">Indicadors</h2>
 
-    <tal:content metal:use-macro="context/@@macros-serveistic-indicador/content"></tal:content>
+    <tal:content metal:use-macro="context/@@macros-serveistic-indicador/content"
+                 tal:define="in_portlet python:True"></tal:content>
 
     <div class="portlet-footer" tal:condition="indicadors">
 

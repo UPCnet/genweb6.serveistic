@@ -3,7 +3,7 @@
              condition="banners"
              i18n:domain="genweb">
 
-    <div id="baners" class="portlet portlet-baners" role="complementary" aria-labelledby="titol-baners">
+    <div class="portlet portlet-baners" role="complementary">
 
         <h2 class="portlet-title" tal:condition="view/data/header|nothing"
             tal:content="view/data/header">Accesos directes</h2>

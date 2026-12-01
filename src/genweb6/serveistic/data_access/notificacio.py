@@ -33,6 +33,7 @@ class NotificacioDataReporter(object):
         for notificacio in notificacions:
             results.append({
                 "data": DateTime(notificacio.effective).strftime('%d/%m/%Y'),
+                "data_iso": DateTime(notificacio.effective).ISO8601(),
                 "titol": notificacio.Title,
                 "descripcio": notificacio.Description,
                 "url": notificacio.getURL()})
@@ -50,6 +51,7 @@ class NotificacioDataReporter(object):
         for notificacio in notificacions:
             results.append({
                 "data": DateTime(notificacio.effective).strftime('%d/%m/%Y'),
+                "data_iso": DateTime(notificacio.effective).ISO8601(),
                 "titol": notificacio.Title,
                 "descripcio": notificacio.Description,
                 "url": notificacio.getURL()})

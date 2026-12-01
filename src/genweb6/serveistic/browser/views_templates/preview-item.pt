@@ -16,16 +16,16 @@
              tal:replace="structure scale" />
 
         <img tal:condition="not:scale" class="card-img-top"
+             alt="" aria-hidden="true"
              tal:attributes="src view/default_preview_url;
-                             title view/description;
-                             alt view/title" />
+                             title view/description" />
 
       </div>
 
       <div class="card-body">
 
-        <p class="h5 card-title text-dark"
-            tal:content="view/title">Image title</p>
+        <h3 class="h5 card-title text-dark"
+            tal:content="view/title">Image title</h3>
 
         <p class="card-text text-dark fs-s"
            tal:content="view/description">Description</p>

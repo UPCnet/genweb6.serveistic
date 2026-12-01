@@ -2,7 +2,7 @@
      tal:define="notificacions view/notificacions"
      i18n:domain="genweb6.serveistic">
 
-    <h2 class="portlet-title" i18n:domain="genweb"
+    <h2 class="portlet-title"
         i18n:translate="">Notificacions</h2>
 
     <tal:content metal:use-macro="context/@@macros-serveistic-notificacio/content"></tal:content>
