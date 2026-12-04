@@ -2,11 +2,20 @@ Changelog
 =========
 
 
-1.40 (unreleased)
+1.40 (2026-12-04)
 -----------------
 
-- Nothing changed yet.
-
+* [FIX] Accesibilidad (WCAG 2.2 AA): cercador, nav del servei, indicadores y notificaciones [Iago López]
+  - Cercador: h1 oculto accesible (antes display:none), contraste del recuento de filtros (#5c636a), «Resultats» y títulos de populares y resultados como titulares con el mismo aspecto, imágenes decorativas.
+  - Filtros: role="group" con nombre en el widget de checkboxes, legends visually-hidden, sin id cercadorServeistic repetido.
+  - Nav del servei: los submenús se abren con teclado (:focus-within).
+  - Indicadores: niveles de titular con aria-level, ids únicos, role="region", datetime ISO y traducciones de «Actualitzat el», etc.
+  - Notificaciones: datetime ISO y dominio de traducción del paquete.
+  - Portlets: h2 en el dominio del paquete, banners sin id fijo ni aria-labelledby roto, iconos con aria-hidden.
+* [FIX] Panel de facetes: no truncar la faceta a su primera letra al guardar [Iago López]
+  Desde collective.z3cform.datagridfield 3.0.1 la columna Choice del datagrid
+  llega ya convertida a string y no como lista; el [0] dejaba 'F' y fallaba con
+  ConstraintNotSatisfied. Solo se desempaqueta si llega como lista.
 
 1.39 (2026-11-02)
 -----------------
